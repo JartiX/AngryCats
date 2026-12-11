@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bd1rshktmpo2u"]
 
 [ext_resource type="Script" uid="uid://3nt8jvx56o8m" path="res://scripts/slingshot.gd" id="1_sling"]
-[ext_resource type="Texture2D" uid="uid://bvglta3h0sb3j" path="res://art/game/slingshot.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://art/game/slingshot.png" id="2_tex"]
 [ext_resource type="PackedScene" path="res://scenes/cat.tscn" id="3_cat"]
 
 [node name="Slingshot" type="Node2D" unique_id=66253942]
@@ -14,7 +14,8 @@ width = 8.0
 default_color = Color(0.35, 0.16, 0.16, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=609299592]
-position = Vector2(0, -64)
+position = Vector2(0, -68)
+scale = Vector2(2.5833333, 2.6666667)
 texture = ExtResource("2_tex")
 
 [node name="BandFront" type="Line2D" parent="." unique_id=1445588911]

@@ -1,39 +1,109 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://d34efs2dk2xa6"]
 
-[ext_resource type="Texture2D" path="res://art/bg/sky.png" id="1_sky"]
-[ext_resource type="Texture2D" path="res://art/bg/mountains.png" id="2_mnt"]
-[ext_resource type="Texture2D" path="res://art/bg/hills.png" id="3_hills"]
+[ext_resource type="Texture2D" uid="uid://j758ovjxc545" path="res://art/bg/sky.png" id="1_sky"]
+[ext_resource type="Texture2D" uid="uid://w1i812d6ds77" path="res://art/bg/sun.png" id="2_sun"]
+[ext_resource type="Texture2D" uid="uid://dqgj2yhw7uq88" path="res://art/bg/mountains.png" id="3_mountains"]
+[ext_resource type="Texture2D" uid="uid://dr24bpx8fbnqu" path="res://art/bg/forest.png" id="4_forest"]
+[ext_resource type="Texture2D" uid="uid://c4jm1einuh18f" path="res://art/bg/village.png" id="5_village"]
+[ext_resource type="Texture2D" uid="uid://dea5ossadspl0" path="res://art/bg/cloud_large.png" id="6_large_cloud"]
+[ext_resource type="Texture2D" uid="uid://gr0b2qs5612e" path="res://art/bg/cloud_medium.png" id="7_medium_cloud"]
+[ext_resource type="Texture2D" uid="uid://dskmk24mpdrt3" path="res://art/bg/cloud_small.png" id="8_small_cloud"]
+[ext_resource type="Texture2D" uid="uid://cdh42oa7luf7g" path="res://art/bg/village_house.png" id="9_house"]
 
-[node name="Background" type="Node2D"]
+[node name="Background" type="Node2D" unique_id=1054082986]
 z_index = -10
 
-[node name="Sky" type="Parallax2D" parent="."]
+[node name="Sky" type="CanvasLayer" parent="." unique_id=85196950]
+layer = -1
+
+[node name="Color" type="TextureRect" parent="Sky" unique_id=1348620012]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("1_sky")
+expand_mode = 1
+
+[node name="Sun" type="Sprite2D" parent="Sky" unique_id=553366114]
+position = Vector2(578, 38)
+texture = ExtResource("2_sun")
+
+[node name="SmallCloud" type="Parallax2D" parent="." unique_id=575093239]
 scroll_scale = Vector2(0.05, 0)
-repeat_size = Vector2(1280, 0)
+scroll_offset = Vector2(100, 0)
+repeat_size = Vector2(1000, 0)
+autoscroll = Vector2(10, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Sky"]
-texture_repeat = 1
-position = Vector2(0, -128)
-texture = ExtResource("1_sky")
+[node name="Sprite2D" type="Sprite2D" parent="SmallCloud" unique_id=331525241]
+position = Vector2(1190, 32)
+scale = Vector2(2.6666667, 2.6666667)
+texture = ExtResource("8_small_cloud")
+centered = false
+
+[node name="Mountains" type="Parallax2D" parent="." unique_id=1377537122]
+scroll_scale = Vector2(0.1, 0.45)
+repeat_size = Vector2(3477.3333, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Mountains" unique_id=1484263454]
+position = Vector2(0, -110)
+scale = Vector2(2.6666667, 2.6666667)
+texture = ExtResource("3_mountains")
+centered = false
+
+[node name="MediumCloud" type="Parallax2D" parent="." unique_id=1627278717]
+scroll_scale = Vector2(0.15, 0)
+scroll_offset = Vector2(50, 0)
+repeat_size = Vector2(1200, 0)
+autoscroll = Vector2(10, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="MediumCloud" unique_id=1192386733]
+position = Vector2(665, -25)
+scale = Vector2(2.6666667, 2.6666667)
+texture = ExtResource("7_medium_cloud")
+centered = false
+
+[node name="Forest" type="Parallax2D" parent="." unique_id=1729144417]
+scroll_scale = Vector2(0.3, 0.75)
+repeat_size = Vector2(3477.3333, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest" unique_id=1431840149]
+position = Vector2(0, -48)
+scale = Vector2(2.6666667, 2.6666667)
+texture = ExtResource("4_forest")
+centered = false
+
+[node name="LargeCloud" type="Parallax2D" parent="." unique_id=826379698]
+scroll_scale = Vector2(0.4, 0)
+scroll_offset = Vector2(-100, 0)
+repeat_size = Vector2(1600, 0)
+autoscroll = Vector2(10, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="LargeCloud" unique_id=81952142]
+position = Vector2(0, -85)
+scale = Vector2(2.6666667, 2.6666667)
+texture = ExtResource("6_large_cloud")
+centered = false
+
+[node name="Village" type="Parallax2D" parent="." unique_id=622234195]
+scroll_scale = Vector2(0.6, 1)
+scroll_offset = Vector2(-330, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Village" unique_id=1946343601]
+texture_repeat = 2
+position = Vector2(-3477.3333, 93)
+scale = Vector2(2.6666667, 2.6666667)
+texture = ExtResource("5_village")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, -128, 1280, 976)
+region_rect = Rect2(0, 0, 2608, 217)
 
-[node name="Mountains" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.3, 1)
-repeat_size = Vector2(1280, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Mountains"]
-texture = ExtResource("2_mnt")
-centered = false
-
-[node name="Hills" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.6, 1)
-repeat_size = Vector2(1280, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Hills"]
-texture = ExtResource("3_hills")
+[node name="House" type="Sprite2D" parent="Village" unique_id=559437739]
+position = Vector2(850.6667, 287.6667)
+scale = Vector2(2.6666667, 2.6666667)
+texture = ExtResource("9_house")
 centered = false
