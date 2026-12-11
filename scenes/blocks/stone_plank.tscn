@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/block.tscn" id="1_block"]
+[ext_resource type="PhysicsMaterial" path="res://scenes/blocks/stone.tres" id="2_material"]
+[ext_resource type="Texture2D" path="res://art/blocks/stone_plank.png" id="3_texture"]
+[ext_resource type="Texture2D" path="res://art/blocks/stone_plank_cracked.png" id="4_cracked"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(128, 32)
+
+[node name="StonePlank" instance=ExtResource("1_block")]
+mass = 2.0
+physics_material_override = ExtResource("2_material")
+hit_points = 90.0
+cracked_texture = ExtResource("4_cracked")
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("3_texture")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("RectangleShape2D_block")

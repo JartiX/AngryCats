@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://d34ss14ld7v8m"]
+
+[ext_resource type="Script" uid="uid://dcbkuod0jtcgo" path="res://scripts/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/background.tscn" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://b8j0ok2pjpbug" path="res://art/bg/ground.png" id="3_ground"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="4_2r41h"]
+[ext_resource type="PackedScene" uid="uid://bd1rshktmpo2u" path="res://scenes/slingshot.tscn" id="4_slingshot"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_plank.tscn" id="5_8c41q"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_box.tscn" id="5_box"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="7_olg7q"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/stone_plank.tscn" id="8_t1rx8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(5125, 192)
+
+[node name="Level" type="Node2D" unique_id=595431227]
+script = ExtResource("1_level")
+
+[node name="Background" parent="." unique_id=1802670711 instance=ExtResource("2_background")]
+position = Vector2(0, -119)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=956849645]
+position = Vector2(0, 600)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1582457715]
+texture_repeat = 2
+position = Vector2(-1279, 0)
+texture = ExtResource("3_ground")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5125, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2129908748]
+position = Vector2(1283.5, 96)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="WoodPlank" parent="Ground" unique_id=377120628 instance=ExtResource("4_2r41h")]
+position = Vector2(1294.0001, -76)
+rotation = 0.008032735
+
+[node name="GlassPlank" parent="Ground" unique_id=1483141502 instance=ExtResource("5_8c41q")]
+position = Vector2(1236, -106)
+
+[node name="WoodBox" parent="Ground" unique_id=623397145 instance=ExtResource("5_box")]
+position = Vector2(1351, -31)
+
+[node name="GlassBox" parent="Ground" unique_id=1874482519 instance=ExtResource("7_olg7q")]
+position = Vector2(1332, -122)
+
+[node name="StonePlank" parent="Ground" unique_id=1417713591 instance=ExtResource("8_t1rx8")]
+position = Vector2(1284, -184)
+rotation = 1.5707964
+
+[node name="Slingshot" parent="." unique_id=461434259 instance=ExtResource("4_slingshot")]
+position = Vector2(250, 600)
+
+[node name="TestBlock" parent="." unique_id=126372410 instance=ExtResource("5_box")]
+position = Vector2(1250, 568)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1528320817]
+position = Vector2(854, 280)
+zoom = Vector2(0.75, 0.75)

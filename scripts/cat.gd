@@ -20,6 +20,10 @@ func launch(velocity: Vector2) -> void:
 	apply_central_impulse(velocity * mass)
 
 
+func get_impact_velocity(_contact_position: Vector2) -> Vector2:
+	return last_velocity
+
+
 func _physics_process(delta: float) -> void:
 	last_velocity = linear_velocity
 	if not flying:

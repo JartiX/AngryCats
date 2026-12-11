@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Texture2D" path="res://art/bg/sky.png" id="1_sky"]
 [ext_resource type="Texture2D" path="res://art/bg/mountains.png" id="2_mnt"]
+[ext_resource type="Texture2D" path="res://art/bg/hills.png" id="3_hills"]
 
 [node name="Background" type="Node2D"]
 z_index = -10
@@ -9,15 +10,30 @@ z_index = -10
 [node name="Sky" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.05, 0)
 repeat_size = Vector2(1280, 0)
+repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Sky"]
+texture_repeat = 1
+position = Vector2(0, -128)
 texture = ExtResource("1_sky")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, -128, 1280, 976)
 
 [node name="Mountains" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.3, 1)
 repeat_size = Vector2(1280, 0)
+repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Mountains"]
 texture = ExtResource("2_mnt")
+centered = false
+
+[node name="Hills" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 1)
+repeat_size = Vector2(1280, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Hills"]
+texture = ExtResource("3_hills")
 centered = false
