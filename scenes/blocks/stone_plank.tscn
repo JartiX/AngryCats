@@ -11,7 +11,7 @@ size = Vector2(128, 32)
 [node name="StonePlank" instance=ExtResource("1_block")]
 mass = 2.0
 physics_material_override = ExtResource("2_material")
-hit_points = 90.0
+hit_points = 78.0
 cracked_texture = ExtResource("4_cracked")
 
 [node name="Sprite2D" parent="." index="0"]

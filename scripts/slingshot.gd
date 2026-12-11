@@ -3,7 +3,7 @@ extends Node2D
 signal launched(cat: RigidBody2D)
 
 const MAX_PULL := 120.0
-const POWER := 12.5  # скорость вылета (px/sec)
+const POWER := 10.5  # скорость вылета (px/sec)
 const GRAB_RADIUS := 60.0
 const DOTS := 12
 

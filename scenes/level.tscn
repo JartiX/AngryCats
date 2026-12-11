@@ -40,22 +40,27 @@ rotation = 0.008032735
 
 [node name="GlassPlank" parent="Ground" unique_id=1483141502 instance=ExtResource("5_8c41q")]
 position = Vector2(1236, -106)
+hit_points = 55.0
 
 [node name="WoodBox" parent="Ground" unique_id=623397145 instance=ExtResource("5_box")]
 position = Vector2(1351, -31)
+hit_points = 85.0
 
 [node name="GlassBox" parent="Ground" unique_id=1874482519 instance=ExtResource("7_olg7q")]
 position = Vector2(1332, -122)
+hit_points = 55.0
 
 [node name="StonePlank" parent="Ground" unique_id=1417713591 instance=ExtResource("8_t1rx8")]
 position = Vector2(1284, -184)
 rotation = 1.5707964
+hit_points = 90.0
 
 [node name="Slingshot" parent="." unique_id=461434259 instance=ExtResource("4_slingshot")]
 position = Vector2(250, 600)
 
 [node name="TestBlock" parent="." unique_id=126372410 instance=ExtResource("5_box")]
 position = Vector2(1250, 568)
+hit_points = 85.0
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1528320817]
 position = Vector2(854, 280)
