@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+const Effects = preload("res://scripts/effects.gd")
+const PUFF_COLOR := Color8(247, 215, 227, 213)
 const MIN_IMPACT_SPEED := 140.0
 const DAMAGE_FACTOR := 0.1
 
@@ -15,6 +17,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if is_queued_for_deletion():
+		return
 	var strongest_impact := 0.0
 	for contact in state.get_contact_count():
 		var other := state.get_contact_collider_object(contact) as RigidBody2D
@@ -31,4 +35,5 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if strongest_impact > MIN_IMPACT_SPEED:
 		remaining_hit_points -= (strongest_impact - MIN_IMPACT_SPEED) * DAMAGE_FACTOR
 		if remaining_hit_points <= 0.0:
+			Effects.burst.call_deferred(get_parent(), Effects.MOUSE_POP, global_position, PUFF_COLOR)
 			queue_free()

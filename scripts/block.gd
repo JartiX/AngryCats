@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+const Effects = preload("res://scripts/effects.gd")
+const DEFAULT_FRAGMENT_COLOR := Color8(217, 153, 99)
 const MIN_IMPACT_SPEED := 150.0
 const DAMAGE_FACTOR := 0.1
 
@@ -11,6 +13,10 @@ var previous_angular_velocity := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var remaining_hit_points := hit_points
+@onready var fragment_color: Color = (
+	physics_material_override.get_meta(&"fragment_color", DEFAULT_FRAGMENT_COLOR)
+	if physics_material_override != null else DEFAULT_FRAGMENT_COLOR
+)
 
 
 func _physics_process(_delta: float) -> void:
@@ -24,7 +30,10 @@ func get_impact_velocity(contact_position: Vector2) -> Vector2:
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if is_queued_for_deletion():
+		return
 	var impact_speed := 0.0
+	var impact_position := global_position
 	for contact in state.get_contact_count():
 		# Скорости предыдущего шага не включают коррекцию контактов движком.
 		var own_velocity := get_impact_velocity(state.get_contact_local_position(contact))
@@ -37,13 +46,18 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		var closing_speed := (other_velocity - own_velocity).dot(normal)
 		if other_body != null and not other_body.freeze:
 			closing_speed *= other_body.mass / (mass + other_body.mass)
-		impact_speed = maxf(impact_speed, closing_speed)
+		if closing_speed > impact_speed:
+			impact_speed = closing_speed
+			impact_position = state.get_contact_local_position(contact)
 
 	if impact_speed <= MIN_IMPACT_SPEED:
 		return
 
 	remaining_hit_points -= (impact_speed - MIN_IMPACT_SPEED) * DAMAGE_FACTOR
 	if remaining_hit_points <= 0.0:
+		var burst_position := impact_position.lerp(global_position, 0.5)
+		Effects.burst.call_deferred(get_parent(), Effects.FRAGMENTS, burst_position, fragment_color)
 		queue_free()
-	elif remaining_hit_points <= hit_points * 0.5 and cracked_texture != null:
+	elif remaining_hit_points <= hit_points * 0.5 and cracked_texture != null and sprite.texture != cracked_texture:
 		sprite.texture = cracked_texture
+		Effects.burst.call_deferred(get_parent(), Effects.CRACK, impact_position, fragment_color)

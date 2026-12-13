@@ -2,6 +2,9 @@ extends RigidBody2D
 
 signal stopped
 
+const Effects = preload("res://scripts/effects.gd")
+const LANDING_DUST_SPEED := 155.0
+const DUST_COLOR := Color8(237, 207, 151)
 const STOP_SPEED := 20.0
 const SLOW_ROLL_SPEED := 190.0
 const IDLE_ROLL_TIME := 0.65
@@ -15,10 +18,12 @@ var idle_roll_time := 0.0
 var has_contact := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collider: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
 	freeze = true  # до выстрела кот лежит в рогатке
+	body_entered.connect(_on_body_entered)
 
 
 func launch(velocity: Vector2) -> void:
@@ -30,6 +35,15 @@ func launch(velocity: Vector2) -> void:
 
 func get_impact_velocity(_contact_position: Vector2) -> Vector2:
 	return last_velocity
+
+
+func _on_body_entered(body: Node) -> void:
+	var surface := body as CollisionObject2D
+	if not flying or last_velocity.y < LANDING_DUST_SPEED or surface == null:
+		return
+	if surface.get_collision_layer_value(GROUND_LAYER):
+		var contact := global_position + Vector2.DOWN * (collider.shape as CircleShape2D).radius
+		Effects.burst.call_deferred(get_parent(), Effects.PUFF, contact, DUST_COLOR)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:

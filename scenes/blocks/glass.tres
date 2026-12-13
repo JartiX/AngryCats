@@ -3,3 +3,4 @@
 [resource]
 friction = 0.3
 bounce = 0.1
+metadata/fragment_color = Color(0.59, 0.91, 0.95, 1)

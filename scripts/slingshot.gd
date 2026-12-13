@@ -2,6 +2,7 @@ extends Node2D
 
 signal launched(cat: RigidBody2D)
 
+const Effects = preload("res://scripts/effects.gd")
 const MAX_PULL := 120.0
 const POWER := 10.5  # скорость вылета (px/sec)
 const GRAB_RADIUS := 60.0
@@ -52,7 +53,10 @@ func _process(_delta: float) -> void:
 
 
 func shoot() -> void:
-	cat.launch(launch_velocity())
+	var velocity := launch_velocity()
+	if velocity != Vector2.ZERO:
+		Effects.burst(get_parent(), Effects.LAUNCH, pouch.global_position)
+	cat.launch(velocity)
 	launched.emit(cat)
 	cat = null
 
