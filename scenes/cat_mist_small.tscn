@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/cat.tscn" id="1_cat"]
+[ext_resource type="SpriteFrames" path="res://art/game/cat_mist_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="Circle_small"]
+radius = 18.0
+
+[node name="MistFragment" instance=ExtResource("1_cat")]
+collision_mask = 11
+mass = 0.6
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("2_frames")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("Circle_small")

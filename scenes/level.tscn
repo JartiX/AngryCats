@@ -11,12 +11,17 @@
 [ext_resource type="PackedScene" path="res://scenes/blocks/stone_plank.tscn" id="8_t1rx8"]
 [ext_resource type="PackedScene" path="res://scenes/mouse.tscn" id="9_mouse"]
 [ext_resource type="AudioStream" path="res://audio/music/village_breeze.wav" id="10_music"]
+[ext_resource type="PackedScene" path="res://scenes/cat.tscn" id="11_orange"]
+[ext_resource type="PackedScene" path="res://scenes/cat_black.tscn" id="12_coal"]
+[ext_resource type="PackedScene" path="res://scenes/cat_mist.tscn" id="13_mist"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(5125, 192)
 
 [node name="Level" type="Node2D" unique_id=595431227]
 script = ExtResource("1_level")
+flight_bounds = Rect2(-200, -1200, 3000, 2200)
+settle_timeout = 2.5
 
 [node name="Background" parent="." unique_id=1802670711 instance=ExtResource("2_background")]
 
@@ -60,6 +65,7 @@ rotation = 1.5707964
 
 [node name="Slingshot" parent="." unique_id=461434259 instance=ExtResource("4_slingshot")]
 position = Vector2(250, 600)
+cat_scenes = Array[PackedScene]([ExtResource("11_orange"), ExtResource("12_coal"), ExtResource("13_mist")])
 
 [node name="TestBlock" parent="." unique_id=126372410 instance=ExtResource("5_box")]
 position = Vector2(1250, 568)

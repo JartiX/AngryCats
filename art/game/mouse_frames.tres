@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=8 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bhu52cdx36ckd"]
 
-[ext_resource type="Texture2D" path="res://art/game/mouse.png" id="1_strip"]
+[ext_resource type="Texture2D" uid="uid://c2ecewfyt1tv8" path="res://art/game/mouse.png" id="1_strip"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
 atlas = ExtResource("1_strip")
@@ -35,33 +35,26 @@ filter_clip = true
 [resource]
 resource_name = "Пуговка"
 animations = [{
-"frames": [
-{
+"frames": [{
 "duration": 3.8,
 "texture": SubResource("AtlasTexture_idle_0")
-},
-{
+}, {
 "duration": 1.2,
 "texture": SubResource("AtlasTexture_idle_1")
-},
-{
+}, {
 "duration": 2.6,
 "texture": SubResource("AtlasTexture_idle_2")
-},
-{
+}, {
 "duration": 0.45,
 "texture": SubResource("AtlasTexture_idle_3")
-},
-{
+}, {
 "duration": 0.55,
 "texture": SubResource("AtlasTexture_idle_4")
-},
-{
+}, {
 "duration": 0.45,
 "texture": SubResource("AtlasTexture_idle_5")
-}
-],
-"loop": true,
+}],
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]

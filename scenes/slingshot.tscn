@@ -6,7 +6,9 @@
 
 [node name="Slingshot" type="Node2D" unique_id=66253942]
 script = ExtResource("1_sling")
-cat_scene = ExtResource("3_cat")
+cat_scenes = Array[PackedScene]([ExtResource("3_cat")])
+hop_duration = 0.32
+hop_height = 48.0
 
 [node name="BandBack" type="Line2D" parent="." unique_id=1532551671]
 points = PackedVector2Array(20, -114, 0, -110)
@@ -29,3 +31,11 @@ position = Vector2(0, -110)
 
 [node name="Aim" type="Node2D" parent="." unique_id=1100673160]
 visible = false
+
+[node name="QueueSpots" type="Node2D" parent="."]
+
+[node name="First" type="Marker2D" parent="QueueSpots"]
+position = Vector2(-74, -29)
+
+[node name="Second" type="Marker2D" parent="QueueSpots"]
+position = Vector2(-142, -29)

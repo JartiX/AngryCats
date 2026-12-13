@@ -12,10 +12,12 @@ var previous_velocity := Vector2.ZERO
 @onready var remaining_hit_points := hit_points
 
 
+## Запоминает скорость мыши для расчёта следующего удара
 func _physics_process(_delta: float) -> void:
 	previous_velocity = linear_velocity
 
 
+## Считает урон от самого сильного столкновения за шаг физики
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if is_queued_for_deletion():
 		return
@@ -25,15 +27,22 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		var other_velocity := state.get_contact_collider_velocity_at_position(contact)
 		if other != null and other.has_method(&"get_impact_velocity"):
 			other_velocity = other.get_impact_velocity(state.get_contact_collider_position(contact))
-		# Скорость до столкновения отделяет удар от коррекции контакта с полом.
+		# Скорость до столкновения отделяет удар от коррекции контакта с полом
 		var speed := (other_velocity - previous_velocity).dot(state.get_contact_local_normal(contact))
 		if other != null and not other.freeze:
-			# Тело могло уже затормозить об мышь к моменту чтения его скорости.
+			# Импульс помогает учесть удар, если тело уже затормозило об мышь
 			var impulse := state.get_contact_impulse(contact).length()
 			speed = maxf(speed * other.mass, impulse) / (mass + other.mass)
 		strongest_impact = maxf(strongest_impact, speed)
 	if strongest_impact > MIN_IMPACT_SPEED:
-		remaining_hit_points -= (strongest_impact - MIN_IMPACT_SPEED) * DAMAGE_FACTOR
-		if remaining_hit_points <= 0.0:
-			Effects.burst.call_deferred(get_parent(), Effects.MOUSE_POP, global_position, PUFF_COLOR)
-			queue_free()
+		take_damage((strongest_impact - MIN_IMPACT_SPEED) * DAMAGE_FACTOR, global_position)
+
+
+## Снимает здоровье и выпускает облачко, если мышь погибла
+func take_damage(amount: float, _impact_position: Vector2) -> void:
+	if is_queued_for_deletion():
+		return
+	remaining_hit_points -= amount
+	if remaining_hit_points <= 0.0:
+		Effects.burst.call_deferred(get_parent(), Effects.MOUSE_POP, global_position, PUFF_COLOR)
+		queue_free()
