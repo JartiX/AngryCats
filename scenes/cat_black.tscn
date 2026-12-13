@@ -1,12 +1,13 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/cat.tscn" id="1_cat"]
 [ext_resource type="SpriteFrames" path="res://art/game/cat_black_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://scripts/cat_blast.gd" id="3_blast"]
 [ext_resource type="PackedScene" path="res://scenes/effects/blast.tscn" id="4_effect"]
+[ext_resource type="AudioStream" path="res://audio/sfx/coal_blast.wav" id="5_sound"]
 
 [sub_resource type="CircleShape2D" id="Circle_blast"]
-radius = 220.0
+radius = 270.0
 
 [node name="CoalCat" node_paths=PackedStringArray("ability") instance=ExtResource("1_cat")]
 ability = NodePath("Ability")
@@ -14,11 +15,14 @@ ability = NodePath("Ability")
 [node name="AnimatedSprite2D" parent="." index="0"]
 sprite_frames = ExtResource("2_frames")
 
-[node name="Ability" type="Node2D" parent="." index="2"]
+[node name="Ability" type="Node2D" parent="." index="3"]
 script = ExtResource("3_blast")
-damage = 72.0
-push = 650.0
+damage = 104.0
+push = 980.0
+cover_mask = 3
+cover_transmission = 0.25
 burst_scene = ExtResource("4_effect")
+blast_sound = ExtResource("5_sound")
 
 [node name="BlastArea" type="Area2D" parent="Ability"]
 collision_layer = 0

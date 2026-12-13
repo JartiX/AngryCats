@@ -83,8 +83,9 @@ func _on_cat_stopped() -> void:
 				showed_defeated = true
 		if showed_defeated:
 			await get_tree().create_timer(DEFEATED_DURATION, false).timeout
-	for cat in projectiles:
-		cat.queue_free()
+	# Три маленьких кота исчезают вместе, достаточно одного хлопка
+	for index in projectiles.size():
+		projectiles[index].disappear(index == 0)
 	projectiles.clear()
 	resolving_shot = false
 	slingshot.open_next_turn()

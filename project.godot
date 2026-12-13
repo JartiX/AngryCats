@@ -37,6 +37,7 @@ cat_ability={
 2d_physics/layer_2="blocks"
 2d_physics/layer_3="cats"
 2d_physics/layer_4="mice"
+2d_physics/layer_5="resting_cats"
 
 [rendering]
 

@@ -1,6 +1,13 @@
-[gd_resource type="PhysicsMaterial" format=3]
+[gd_resource type="PhysicsMaterial" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/block_material.gd" id="1_material"]
+[ext_resource type="AudioStream" path="res://audio/sfx/stone_hit.wav" id="2_hit"]
+[ext_resource type="AudioStream" path="res://audio/sfx/stone_break.wav" id="3_break"]
 
 [resource]
 friction = 0.8
 bounce = 0.02
-metadata/fragment_color = Color(0.66, 0.73, 0.82, 1)
+script = ExtResource("1_material")
+fragment_color = Color(0.66, 0.73, 0.82, 1)
+hit_sound = ExtResource("2_hit")
+break_sound = ExtResource("3_break")

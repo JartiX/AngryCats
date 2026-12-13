@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b0tmgyisnwyw2" path="res://scripts/cat.gd" id="1_cat"]
 [ext_resource type="SpriteFrames" path="res://art/game/cat_orange_frames.tres" id="2_frames"]
+[ext_resource type="AudioStream" path="res://audio/sfx/cat_flight.wav" id="3_flight"]
+[ext_resource type="AudioStream" path="res://audio/sfx/cat_land.wav" id="4_landing"]
+[ext_resource type="AudioStream" path="res://audio/sfx/pop.wav" id="5_pop"]
+[ext_resource type="PackedScene" path="res://scenes/effects/pop.tscn" id="6_pop_fx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cat"]
 radius = 28.0
@@ -16,6 +20,10 @@ contact_monitor = true
 max_contacts_reported = 8
 linear_damp_mode = 1
 script = ExtResource("1_cat")
+landing_sound = ExtResource("4_landing")
+pop_sound = ExtResource("5_pop")
+pop_effect = ExtResource("6_pop_fx")
+pop_tint = Color(1, 0.92, 0.76, 0.92)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=202490293]
 sprite_frames = ExtResource("2_frames")
@@ -25,5 +33,12 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1231766050]
 shape = SubResource("CircleShape2D_cat")
 disabled = true
+
+[node name="FlightSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_flight")
+volume_db = -11.0
+max_distance = 1950.0
+panning_strength = 0.55
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -10,6 +10,7 @@ const DAMAGE_FACTOR := 0.1
 var previous_velocity := Vector2.ZERO
 
 @onready var remaining_hit_points := hit_points
+@onready var impact_sound: AudioStreamPlayer2D = $ImpactSound
 
 
 ## Запоминает скорость мыши для расчёта следующего удара
@@ -38,7 +39,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		take_damage((strongest_impact - MIN_IMPACT_SPEED) * DAMAGE_FACTOR, global_position)
 
 
-## Снимает здоровье и выпускает облачко, если мышь погибла
+## Снимает здоровье и запускает звук удара или эффект гибели
 func take_damage(amount: float, _impact_position: Vector2) -> void:
 	if is_queued_for_deletion():
 		return
@@ -46,3 +47,5 @@ func take_damage(amount: float, _impact_position: Vector2) -> void:
 	if remaining_hit_points <= 0.0:
 		Effects.burst.call_deferred(get_parent(), Effects.MOUSE_POP, global_position, PUFF_COLOR)
 		queue_free()
+	elif not impact_sound.playing:
+		impact_sound.play()

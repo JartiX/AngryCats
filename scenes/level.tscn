@@ -29,6 +29,7 @@ settle_timeout = 2.5
 stream = ExtResource("10_music")
 volume_db = -6.0
 autoplay = true
+bus = &"Music"
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=956849645]
 position = Vector2(0, 600)

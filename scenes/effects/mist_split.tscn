@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/mouse_pop.tscn" id="1_pop"]
+[ext_resource type="AudioStream" path="res://audio/sfx/mist_split.wav" id="2_split"]
+
+[node name="MistSplit" instance=ExtResource("1_pop")]
+
+[node name="Sound" parent="." index="1"]
+stream = ExtResource("2_split")
+volume_db = -3.0

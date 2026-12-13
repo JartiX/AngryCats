@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="Sound" type="AudioStreamPlayer2D"]
+volume_db = -7.0
+autoplay = true
+max_distance = 1950.0
+attenuation = 0.8
+panning_strength = 0.55
+bus = &"SFX"

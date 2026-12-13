@@ -1,55 +1,11 @@
 [gd_scene format=3 uid="uid://pdhks17sm864"]
 
-[ext_resource type="Texture2D" uid="uid://b2pnfpbb2fkfc" path="res://art/effects/puff.png" id="1_puff"]
-[ext_resource type="Texture2D" uid="uid://cs31te12f7a3x" path="res://art/effects/spark.png" id="2_spark"]
+[ext_resource type="PackedScene" path="res://scenes/effects/pop.tscn" id="1_pop"]
+[ext_resource type="PackedScene" path="res://scenes/audio/one_shot.tscn" id="3_audio"]
+[ext_resource type="AudioStream" path="res://audio/sfx/pop.wav" id="4_pop"]
 
-[sub_resource type="Curve" id="Curve_pop"]
-_limits = [0.0, 1.18, 0.0, 1.0]
-_data = [Vector2(0, 0.58), 0.0, 1.6, 0, 0, Vector2(0.56, 1.09), 0.25, 0.25, 0, 0, Vector2(1, 1.16), 0.05, 0.0, 0, 0]
-point_count = 3
+[node name="MousePop" unique_id=608337177 instance=ExtResource("1_pop")]
 
-[sub_resource type="Gradient" id="Gradient_pop"]
-offsets = PackedFloat32Array(0, 0.36, 1)
-colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0.66, 1, 1, 1, 0)
-
-[sub_resource type="Gradient" id="Gradient_spark"]
-offsets = PackedFloat32Array(0, 0.44, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.91, 1, 1, 1, 0)
-
-[node name="MousePop" type="CPUParticles2D" unique_id=608337177]
-z_index = 3
-emitting = false
-amount = 11
-texture = ExtResource("1_puff")
-lifetime = 0.48
-one_shot = true
-explosiveness = 1.0
-emission_shape = 3
-emission_rect_extents = Vector2(12, 10)
-direction = Vector2(0, -1)
-spread = 130.0
-gravity = Vector2(0, -44)
-initial_velocity_min = 74.0
-initial_velocity_max = 145.0
-scale_amount_min = 0.58
-scale_amount_max = 1.11
-scale_amount_curve = SubResource("Curve_pop")
-color_ramp = SubResource("Gradient_pop")
-
-[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1887996367]
-emitting = false
-amount = 7
-texture = ExtResource("2_spark")
-lifetime = 0.39
-one_shot = true
-explosiveness = 0.96
-emission_shape = 3
-emission_rect_extents = Vector2(10, 7)
-direction = Vector2(0, -1)
-spread = 135.0
-gravity = Vector2(0, -28)
-initial_velocity_min = 105.0
-initial_velocity_max = 185.0
-scale_amount_min = 0.81
-scale_amount_max = 1.34
-color_ramp = SubResource("Gradient_spark")
+[node name="Sound" parent="." index="1" instance=ExtResource("3_audio")]
+stream = ExtResource("4_pop")
+volume_db = -5.0

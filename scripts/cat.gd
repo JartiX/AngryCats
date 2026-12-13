@@ -4,6 +4,7 @@ extends RigidBody2D
 signal stopped
 
 const Effects = preload("res://scripts/effects.gd")
+const Sounds = preload("res://scripts/sounds.gd")
 const LANDING_DUST_SPEED := 155.0
 const DUST_COLOR := Color8(237, 207, 151)
 const STOP_SPEED := 20.0
@@ -11,8 +12,16 @@ const SLOW_ROLL_SPEED := 190.0
 const IDLE_ROLL_TIME := 0.65
 const MAX_FLY_TIME := 8.0
 const GROUND_LAYER := 1
+const RESTING_CAT_LAYER := 5
+const MIN_WIND_SPEED := 185.0
+const FULL_WIND_SPEED := 1000.0
+const WIND_SILENCE := -55.0
 
 @export var ability: CatAbility
+@export var landing_sound: AudioStream
+@export var pop_sound: AudioStream
+@export var pop_effect: PackedScene
+@export var pop_tint := Color.WHITE
 
 var last_velocity := Vector2.ZERO
 var flying := false
@@ -23,6 +32,8 @@ var ability_used := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collider: CollisionShape2D = $CollisionShape2D
+@onready var flight_sound: AudioStreamPlayer2D = $FlightSound
+@onready var flight_volume := flight_sound.volume_db
 
 
 ## Включает физику и выпускает кота с заданной скоростью
@@ -47,7 +58,7 @@ func get_impact_velocity(_contact_position: Vector2) -> Vector2:
 	return last_velocity
 
 
-## Поднимает пыль при сильном приземлении
+## Поднимает пыль и проигрывает удар при сильном приземлении
 func _on_body_entered(body: Node) -> void:
 	var surface := body as CollisionObject2D
 	if not flying or last_velocity.y < LANDING_DUST_SPEED or surface == null:
@@ -55,6 +66,7 @@ func _on_body_entered(body: Node) -> void:
 	if surface.get_collision_layer_value(GROUND_LAYER):
 		var contact := global_position + Vector2.DOWN * (collider.shape as CircleShape2D).radius
 		Effects.burst.call_deferred(get_parent(), Effects.PUFF, contact, DUST_COLOR)
+		Sounds.play.call_deferred(get_parent(), landing_sound, contact)
 
 
 ## Запоминает контакты и считает время медленного качения
@@ -82,9 +94,10 @@ func _is_slow_ground_roll(state: PhysicsDirectBodyState2D) -> bool:
 
 ## Следит за остановкой кота и лимитом полёта
 func _physics_process(delta: float) -> void:
-	last_velocity = linear_velocity
 	if not flying:
 		return
+	last_velocity = linear_velocity
+	_update_flight_sound(delta)
 	fly_time += delta
 	var resting := fly_time > 1.0 and has_contact and linear_velocity.length() < STOP_SPEED
 	var idle_roll := idle_roll_time >= IDLE_ROLL_TIME
@@ -92,15 +105,49 @@ func _physics_process(delta: float) -> void:
 		finish_flight()
 
 
-## Останавливает тело и сообщает уровню, что полёт закончился
-func finish_flight() -> void:
+## Усиливает шум ветра на скорости и гасит его при касании
+func _update_flight_sound(delta: float) -> void:
+	var target := WIND_SILENCE
+	var speed := linear_velocity.length()
+	if not has_contact and speed > MIN_WIND_SPEED:
+		var strength := clampf(inverse_lerp(MIN_WIND_SPEED, FULL_WIND_SPEED, speed), 0.0, 1.0)
+		target = lerpf(flight_volume - 16.0, flight_volume, strength)
+		if not flight_sound.playing:
+			flight_sound.volume_db = target - 10.0
+			flight_sound.play()
+	if flight_sound.playing:
+		flight_sound.volume_db = move_toward(flight_sound.volume_db, target, 140.0 * delta)
+		if flight_sound.volume_db == WIND_SILENCE:
+			flight_sound.stop()
+
+
+## Останавливает кота и сохраняет столкновения, пока он лежит на уровне
+func finish_flight(keep_collision := true) -> void:
 	flying = false
+	flight_sound.stop()
+	last_velocity = Vector2.ZERO
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
 	freeze = true
-	collision_layer = 0
-	collision_mask = 0
+	if keep_collision:
+		# Летящие маленькие коты видят этот слой у уже остановившихся котов
+		set_collision_layer_value(RESTING_CAT_LAYER, true)
+	else:
+		collision_layer = 0
+		collision_mask = 0
 	stopped.emit()
 
 
 ## Показывает кадр поражения в текущей позе кота
 func show_defeated() -> void:
 	sprite.play(&"defeated")
+
+
+## Показывает облачко и убирает кота с уровня
+func disappear(with_pop := true) -> void:
+	if visible:
+		if pop_effect != null:
+			Effects.burst(get_parent(), pop_effect, global_position, pop_tint)
+		if with_pop:
+			Sounds.play(get_parent(), pop_sound, global_position)
+	queue_free()

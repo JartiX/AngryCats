@@ -1,7 +1,10 @@
 extends RigidBody2D
 
 const Effects = preload("res://scripts/effects.gd")
+const Sounds = preload("res://scripts/sounds.gd")
 const DEFAULT_FRAGMENT_COLOR := Color8(217, 153, 99)
+const MIN_HIT_SOUND_SPEED := 110.0
+const HIT_SOUND_INTERVAL := 0.14
 const MIN_IMPACT_SPEED := 150.0
 const DAMAGE_FACTOR := 0.1
 
@@ -10,19 +13,19 @@ const DAMAGE_FACTOR := 0.1
 
 var previous_velocity := Vector2.ZERO
 var previous_angular_velocity := 0.0
+var hit_sound_cooldown := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var remaining_hit_points := hit_points
-@onready var fragment_color: Color = (
-	physics_material_override.get_meta(&"fragment_color", DEFAULT_FRAGMENT_COLOR)
-	if physics_material_override != null else DEFAULT_FRAGMENT_COLOR
-)
+@onready var block_material := physics_material_override as BlockMaterial
+@onready var fragment_color := block_material.fragment_color if block_material != null else DEFAULT_FRAGMENT_COLOR
 
 
-## Запоминает скорость и вращение блока для расчёта ударов
-func _physics_process(_delta: float) -> void:
+## Запоминает скорость блока и отсчитывает паузу между звуками ударов
+func _physics_process(delta: float) -> void:
 	previous_velocity = linear_velocity
 	previous_angular_velocity = angular_velocity
+	hit_sound_cooldown = maxf(0.0, hit_sound_cooldown - delta)
 
 
 ## Возвращает скорость точки удара с учётом вращения блока
@@ -54,10 +57,10 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			impact_speed = closing_speed
 			impact_position = state.get_contact_local_position(contact)
 
-	if impact_speed <= MIN_IMPACT_SPEED:
-		return
-
-	take_damage((impact_speed - MIN_IMPACT_SPEED) * DAMAGE_FACTOR, impact_position)
+	if impact_speed > MIN_IMPACT_SPEED:
+		take_damage((impact_speed - MIN_IMPACT_SPEED) * DAMAGE_FACTOR, impact_position)
+	elif impact_speed >= MIN_HIT_SOUND_SPEED:
+		_play_hit(impact_position)
 
 
 ## Снимает прочность блока, показывает трещину или разрушает его
@@ -68,7 +71,19 @@ func take_damage(amount: float, impact_position: Vector2) -> void:
 	if remaining_hit_points <= 0.0:
 		var burst_position := impact_position.lerp(global_position, 0.5)
 		Effects.burst.call_deferred(get_parent(), Effects.FRAGMENTS, burst_position, fragment_color)
+		if block_material != null:
+			Sounds.play.call_deferred(get_parent(), block_material.break_sound, burst_position)
 		queue_free()
-	elif remaining_hit_points <= hit_points * 0.5 and cracked_texture != null and sprite.texture != cracked_texture:
+		return
+	_play_hit(impact_position)
+	if remaining_hit_points <= hit_points * 0.5 and cracked_texture != null and sprite.texture != cracked_texture:
 		sprite.texture = cracked_texture
 		Effects.burst.call_deferred(get_parent(), Effects.CRACK, impact_position, fragment_color)
+
+
+## Проигрывает удар материала с небольшой паузой между повторами
+func _play_hit(impact_position: Vector2) -> void:
+	if block_material == null or hit_sound_cooldown > 0.0:
+		return
+	hit_sound_cooldown = HIT_SOUND_INTERVAL
+	Sounds.play.call_deferred(get_parent(), block_material.hit_sound, impact_position)

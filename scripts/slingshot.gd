@@ -19,6 +19,8 @@ var shot_in_progress := false
 var hopping := false
 
 @onready var pouch: Marker2D = $Pouch
+@onready var band_sound: AudioStreamPlayer2D = $Pouch/BandSound
+@onready var release_sound: AudioStreamPlayer = $Pouch/ReleaseSound
 @onready var band_back: Line2D = $BandBack
 @onready var band_front: Line2D = $BandFront
 @onready var aim: Node2D = $Aim
@@ -56,6 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.pressed and get_global_mouse_position().distance_to(pouch.global_position) < GRAB_RADIUS:
 		dragging = true
+		band_sound.play()
 	elif not event.pressed and dragging:
 		dragging = false
 		shoot()
@@ -79,7 +82,9 @@ func shoot() -> void:
 	shot_in_progress = true
 	var projectile := cat
 	var velocity := launch_velocity()
+	band_sound.stop()
 	if velocity != Vector2.ZERO:
+		release_sound.play()
 		Effects.burst(get_parent(), Effects.LAUNCH, pouch.global_position)
 	cat = null
 	projectile.launch(velocity)
