@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="7_olg7q"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/stone_plank.tscn" id="8_t1rx8"]
 [ext_resource type="PackedScene" path="res://scenes/mouse.tscn" id="9_mouse"]
+[ext_resource type="AudioStream" path="res://audio/music/village_breeze.wav" id="10_music"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(5125, 192)
@@ -18,6 +19,11 @@ size = Vector2(5125, 192)
 script = ExtResource("1_level")
 
 [node name="Background" parent="." unique_id=1802670711 instance=ExtResource("2_background")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_music")
+volume_db = -6.0
+autoplay = true
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=956849645]
 position = Vector2(0, 600)
