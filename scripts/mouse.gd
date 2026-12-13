@@ -1,0 +1,34 @@
+extends RigidBody2D
+
+const MIN_IMPACT_SPEED := 140.0
+const DAMAGE_FACTOR := 0.1
+
+@export_range(1.0, 100.0, 1.0, "or_greater") var hit_points := 25.0
+
+var previous_velocity := Vector2.ZERO
+
+@onready var remaining_hit_points := hit_points
+
+
+func _physics_process(_delta: float) -> void:
+	previous_velocity = linear_velocity
+
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	var strongest_impact := 0.0
+	for contact in state.get_contact_count():
+		var other := state.get_contact_collider_object(contact) as RigidBody2D
+		var other_velocity := state.get_contact_collider_velocity_at_position(contact)
+		if other != null and other.has_method(&"get_impact_velocity"):
+			other_velocity = other.get_impact_velocity(state.get_contact_collider_position(contact))
+		# Скорость до столкновения отделяет удар от коррекции контакта с полом.
+		var speed := (other_velocity - previous_velocity).dot(state.get_contact_local_normal(contact))
+		if other != null and not other.freeze:
+			# Тело могло уже затормозить об мышь к моменту чтения его скорости.
+			var impulse := state.get_contact_impulse(contact).length()
+			speed = maxf(speed * other.mass, impulse) / (mass + other.mass)
+		strongest_impact = maxf(strongest_impact, speed)
+	if strongest_impact > MIN_IMPACT_SPEED:
+		remaining_hit_points -= (strongest_impact - MIN_IMPACT_SPEED) * DAMAGE_FACTOR
+		if remaining_hit_points <= 0.0:
+			queue_free()

@@ -1,0 +1,76 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://art/game/cat_black.png" id="1_strip"]
+[ext_resource type="Texture2D" path="res://art/game/cat_black_defeated.png" id="2_defeated"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("1_strip")
+region = Rect2(0, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("1_strip")
+region = Rect2(64, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("1_strip")
+region = Rect2(128, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("1_strip")
+region = Rect2(192, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_4"]
+atlas = ExtResource("1_strip")
+region = Rect2(256, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_5"]
+atlas = ExtResource("1_strip")
+region = Rect2(320, 0, 64, 64)
+filter_clip = true
+
+[resource]
+resource_name = "Уголёк"
+animations = [{
+"frames": [
+{
+"duration": 3.8,
+"texture": SubResource("AtlasTexture_idle_0")
+},
+{
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_idle_1")
+},
+{
+"duration": 2.6,
+"texture": SubResource("AtlasTexture_idle_2")
+},
+{
+"duration": 0.45,
+"texture": SubResource("AtlasTexture_idle_3")
+},
+{
+"duration": 0.55,
+"texture": SubResource("AtlasTexture_idle_4")
+},
+{
+"duration": 0.45,
+"texture": SubResource("AtlasTexture_idle_5")
+}
+],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_defeated")
+}],
+"loop": false,
+"name": &"defeated",
+"speed": 5.0
+}]

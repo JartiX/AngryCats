@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dbklrahfm8ja7"]
 
 [ext_resource type="Script" uid="uid://b0tmgyisnwyw2" path="res://scripts/cat.gd" id="1_cat"]
-[ext_resource type="Texture2D" uid="uid://dvf2pruvj6kae" path="res://art/game/cat_orange.png" id="2_se5fe"]
+[ext_resource type="SpriteFrames" path="res://art/game/cat_orange_frames.tres" id="2_frames"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cat"]
 radius = 28.0
@@ -14,8 +14,10 @@ continuous_cd = 2
 linear_damp_mode = 1
 script = ExtResource("1_cat")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=202490293]
-texture = ExtResource("2_se5fe")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=202490293]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1231766050]
 shape = SubResource("CircleShape2D_cat")

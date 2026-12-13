@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/cat.tscn" id="1_cat"]
+[ext_resource type="SpriteFrames" path="res://art/game/cat_black_frames.tres" id="2_frames"]
+
+[node name="CoalCat" instance=ExtResource("1_cat")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("2_frames")

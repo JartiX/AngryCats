@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="SpriteFrames" path="res://art/game/mouse_frames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://scripts/mouse.gd" id="2_mouse"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mouse"]
+radius = 26.0
+
+[node name="Mouse" type="RigidBody2D" groups=["mice"]]
+collision_layer = 8
+collision_mask = 15
+mass = 0.35
+lock_rotation = true
+max_contacts_reported = 8
+script = ExtResource("2_mouse")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mouse")

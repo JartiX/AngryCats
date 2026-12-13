@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmrxl2a0pbsbi"
-path="res://.godot/imported/mouse_hurt.png-1466fac4d85b51ef249a3551ddc8a2e1.ctex"
+uid="uid://c53ide20wstvx"
+path="res://.godot/imported/cat_mist_defeated.png-31266813a6ade9db85406b9462665473.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/game/mouse_hurt.png"
-dest_files=["res://.godot/imported/mouse_hurt.png-1466fac4d85b51ef249a3551ddc8a2e1.ctex"]
+source_file="res://art/game/cat_mist_defeated.png"
+dest_files=["res://.godot/imported/cat_mist_defeated.png-31266813a6ade9db85406b9462665473.ctex"]
 
 [params]
 
