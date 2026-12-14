@@ -17,6 +17,7 @@ max_contacts_reported = 8
 script = ExtResource("2_mouse")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.3333333, 1.3333333)
 sprite_frames = ExtResource("1_frames")
 animation = &"idle"
 autoplay = "idle"

@@ -1,7 +1,7 @@
 class_name Cat
 extends RigidBody2D
 
-signal stopped
+signal flight_finished
 
 const Effects = preload("res://scripts/effects.gd")
 const Sounds = preload("res://scripts/sounds.gd")
@@ -92,11 +92,11 @@ func _is_slow_ground_roll(state: PhysicsDirectBodyState2D) -> bool:
 	return supported
 
 
-## Следит за остановкой кота и лимитом полёта
+## Следит за тем, когда пора завершить полёт
 func _physics_process(delta: float) -> void:
+	last_velocity = linear_velocity
 	if not flying:
 		return
-	last_velocity = linear_velocity
 	_update_flight_sound(delta)
 	fly_time += delta
 	var resting := fly_time > 1.0 and has_contact and linear_velocity.length() < STOP_SPEED
@@ -121,21 +121,25 @@ func _update_flight_sound(delta: float) -> void:
 			flight_sound.stop()
 
 
-## Останавливает кота и сохраняет столкновения, пока он лежит на уровне
-func finish_flight(keep_collision := true) -> void:
+## Завершает полёт для уровня и сохраняет движение кота
+func finish_flight() -> void:
+	if not flying:
+		return
 	flying = false
 	flight_sound.stop()
-	last_velocity = Vector2.ZERO
-	linear_velocity = Vector2.ZERO
-	angular_velocity = 0.0
-	freeze = true
-	if keep_collision:
-		# Летящие маленькие коты видят этот слой у уже остановившихся котов
+	if visible:
+		# Маленькие коты видят этот слой у тех, чей полёт закончился
 		set_collision_layer_value(RESTING_CAT_LAYER, true)
-	else:
-		collision_layer = 0
-		collision_mask = 0
-	stopped.emit()
+	flight_finished.emit()
+
+
+## Скрывает кота и отключает его столкновения после способности
+func hide_from_play() -> void:
+	hide()
+	freeze = true
+	collision_layer = 0
+	collision_mask = 0
+	finish_flight()
 
 
 ## Показывает кадр поражения в текущей позе кота

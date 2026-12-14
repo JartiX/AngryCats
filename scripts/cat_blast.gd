@@ -50,8 +50,7 @@ func activate(cat: Cat) -> Array[Cat]:
 	if burst_scene != null:
 		Effects.burst(cat.get_parent(), burst_scene, origin)
 	Sounds.play(cat.get_parent(), blast_sound, origin)
-	cat.hide()
-	cat.finish_flight(false)
+	cat.hide_from_play()
 	return []
 
 

@@ -60,15 +60,15 @@ func _on_cat_launched(projectile: Cat) -> void:
 	_track_projectile(projectile)
 
 
-## Добавляет кота к броску и подписывается на его остановку
+## Добавляет кота к броску и подписывается на завершение полёта
 func _track_projectile(cat: Cat) -> void:
 	projectiles.append(cat)
-	cat.stopped.connect(_on_cat_stopped, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+	cat.flight_finished.connect(_on_cat_flight_finished, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 
 
-## Подводит итог, когда остановились все коты
-func _on_cat_stopped() -> void:
-	# Каждый маленький кот присылает свой сигнал остановки
+## Подводит итог, когда закончился полёт всех котов
+func _on_cat_flight_finished() -> void:
+	# Каждый маленький кот присылает свой сигнал завершения полёта
 	if resolving_shot or projectiles.is_empty():
 		return
 	for cat in projectiles:
@@ -91,7 +91,7 @@ func _on_cat_stopped() -> void:
 	slingshot.open_next_turn()
 
 
-## Ждёт, пока погибнет мышь или улягутся обломки
+## Ждёт, пока погибнет мышь или всё уляжется
 func _is_defeated() -> bool:
 	var quiet_time := 0.0
 	for _step in ceili(settle_timeout / SETTLE_CHECK_INTERVAL):
@@ -106,8 +106,11 @@ func _is_defeated() -> bool:
 	return false
 
 
-## Проверяет, продолжают ли двигаться мыши или блоки
+## Проверяет, осталось ли движение, которое может изменить итог броска
 func _has_moving_bodies() -> bool:
+	for cat in projectiles:
+		if cat.visible and cat.linear_velocity.length() > Cat.SLOW_ROLL_SPEED:
+			return true
 	for node in get_tree().get_nodes_in_group(&"settle_after_shot"):
 		var body := node as RigidBody2D
 		if body == null or not is_ancestor_of(body) or body.is_queued_for_deletion() or body.freeze or body.sleeping:

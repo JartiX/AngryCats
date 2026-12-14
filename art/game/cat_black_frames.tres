@@ -5,32 +5,32 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
 atlas = ExtResource("1_strip")
-region = Rect2(0, 0, 64, 64)
+region = Rect2(0, 0, 48, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
 atlas = ExtResource("1_strip")
-region = Rect2(64, 0, 64, 64)
+region = Rect2(48, 0, 48, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
 atlas = ExtResource("1_strip")
-region = Rect2(128, 0, 64, 64)
+region = Rect2(96, 0, 48, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
 atlas = ExtResource("1_strip")
-region = Rect2(192, 0, 64, 64)
+region = Rect2(144, 0, 48, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_4"]
 atlas = ExtResource("1_strip")
-region = Rect2(256, 0, 64, 64)
+region = Rect2(192, 0, 48, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_5"]
 atlas = ExtResource("1_strip")
-region = Rect2(320, 0, 64, 64)
+region = Rect2(240, 0, 48, 48)
 filter_clip = true
 
 [resource]

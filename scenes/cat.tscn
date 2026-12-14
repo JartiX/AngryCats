@@ -26,6 +26,7 @@ pop_effect = ExtResource("6_pop_fx")
 pop_tint = Color(1, 0.92, 0.76, 0.92)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=202490293]
+scale = Vector2(1.3333333, 1.3333333)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
