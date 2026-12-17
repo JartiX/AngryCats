@@ -3,76 +3,62 @@
 [ext_resource type="Script" uid="uid://dcbkuod0jtcgo" path="res://scripts/level.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/background.tscn" id="2_background"]
 [ext_resource type="Texture2D" path="res://art/bg/ground.png" id="3_ground"]
-[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="4_2r41h"]
 [ext_resource type="PackedScene" uid="uid://bd1rshktmpo2u" path="res://scenes/slingshot.tscn" id="4_slingshot"]
-[ext_resource type="PackedScene" path="res://scenes/blocks/glass_plank.tscn" id="5_8c41q"]
-[ext_resource type="PackedScene" path="res://scenes/blocks/wood_box.tscn" id="5_box"]
-[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="7_olg7q"]
-[ext_resource type="PackedScene" path="res://scenes/blocks/stone_plank.tscn" id="8_t1rx8"]
-[ext_resource type="PackedScene" path="res://scenes/mouse.tscn" id="9_mouse"]
-[ext_resource type="AudioStream" path="res://audio/music/village_breeze.wav" id="10_music"]
-[ext_resource type="PackedScene" path="res://scenes/cat.tscn" id="11_orange"]
-[ext_resource type="PackedScene" path="res://scenes/cat_black.tscn" id="12_coal"]
-[ext_resource type="PackedScene" path="res://scenes/cat_mist.tscn" id="13_mist"]
+[ext_resource type="PackedScene" path="res://scenes/cat.tscn" id="5_ryzhik"]
+[ext_resource type="PackedScene" path="res://scenes/cat_black.tscn" id="6_coal"]
+[ext_resource type="PackedScene" path="res://scenes/cat_mist.tscn" id="7_mist"]
+[ext_resource type="Script" path="res://scripts/building.gd" id="8_building"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/watchtower.tscn" id="watchtower"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/field_gate.tscn" id="field_gate"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/blockhouse.tscn" id="blockhouse"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/stairs_post.tscn" id="stairs_post"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/twin_keeps.tscn" id="twin_keeps"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/longhouse.tscn" id="longhouse"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/terraces.tscn" id="terraces"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/courtyard.tscn" id="courtyard"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/central_keep.tscn" id="central_keep"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/bridge_citadel.tscn" id="bridge_citadel"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/glass_palace.tscn" id="glass_palace"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/hill_fort.tscn" id="hill_fort"]
+[ext_resource type="PackedScene" path="res://scenes/fortresses/ramparts.tscn" id="ramparts"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(5125, 192)
+size = Vector2(5126, 256)
 
 [node name="Level" type="Node2D" unique_id=595431227]
+process_mode = 1
 script = ExtResource("1_level")
-flight_bounds = Rect2(-200, -1200, 3000, 2200)
-settle_timeout = 2.5
+flight_bounds = Rect2(-400, -1200, 3200, 2200)
+flight_camera_offset = Vector2(160, 140)
 
 [node name="Background" parent="." unique_id=1802670711 instance=ExtResource("2_background")]
-
-[node name="Music" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("10_music")
-volume_db = -6.0
-autoplay = true
-bus = &"Music"
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=956849645]
 position = Vector2(0, 600)
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1582457715]
 texture_repeat = 2
-position = Vector2(-1279, 0)
+position = Vector2(-1280, 0)
 scale = Vector2(2.6666667, 2.6666667)
 texture = ExtResource("3_ground")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 1921.875, 72)
+region_rect = Rect2(0, 0, 1922.25, 96)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2129908748]
-position = Vector2(1283.5, 96)
+position = Vector2(1283, 128)
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="WoodPlank" parent="Ground" unique_id=377120628 instance=ExtResource("4_2r41h")]
-position = Vector2(1294.0001, -76)
-rotation = 0.008032735
-
-[node name="GlassPlank" parent="Ground" unique_id=1483141502 instance=ExtResource("5_8c41q")]
-position = Vector2(1236, -106)
-
-[node name="WoodBox" parent="Ground" unique_id=623397145 instance=ExtResource("5_box")]
-position = Vector2(1351, -31)
-
-[node name="GlassBox" parent="Ground" unique_id=1874482519 instance=ExtResource("7_olg7q")]
-position = Vector2(1332, -122)
-
-[node name="StonePlank" parent="Ground" unique_id=1417713591 instance=ExtResource("8_t1rx8")]
-position = Vector2(1284, -184)
-rotation = 1.5707964
-
 [node name="Slingshot" parent="." unique_id=461434259 instance=ExtResource("4_slingshot")]
-position = Vector2(250, 600)
-cat_scenes = Array[PackedScene]([ExtResource("11_orange"), ExtResource("12_coal"), ExtResource("13_mist")])
+position = Vector2(320, 600)
+cat_scenes = Array[PackedScene]([ExtResource("5_ryzhik"), ExtResource("6_coal"), ExtResource("7_mist")])
 
-[node name="TestBlock" parent="." unique_id=126372410 instance=ExtResource("5_box")]
-position = Vector2(1250, 568)
-
-[node name="Mouse" parent="." instance=ExtResource("9_mouse")]
-position = Vector2(1284, 326)
+[node name="Building" type="Node2D" parent="."]
+position = Vector2(1180, 600)
+script = ExtResource("8_building")
+outposts = Array[PackedScene]([ExtResource("watchtower"), ExtResource("field_gate"), ExtResource("blockhouse"), ExtResource("stairs_post")])
+forts = Array[PackedScene]([ExtResource("twin_keeps"), ExtResource("longhouse"), ExtResource("terraces"), ExtResource("courtyard")])
+citadels = Array[PackedScene]([ExtResource("central_keep"), ExtResource("bridge_citadel"), ExtResource("glass_palace"), ExtResource("hill_fort"), ExtResource("ramparts")])
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1528320817]
 position = Vector2(854, 280)
@@ -81,3 +67,14 @@ limit_left = 0
 limit_right = 3846
 position_smoothing_enabled = true
 position_smoothing_speed = 5.0
+
+[node name="SettleTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="DefeatedTimer" type="Timer" parent="."]
+wait_time = 0.8
+one_shot = true
+
+[connection signal="launched" from="Slingshot" to="." method="_on_cat_launched"]

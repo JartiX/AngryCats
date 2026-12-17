@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/structure/deck.tscn" id="1_deck"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="2_box"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="3_floor"]
+
+[node name="TowerDeck" instance=ExtResource("1_deck")]
+
+[node name="Mouse" parent="." index="1"]
+position = Vector2(0, -122)
+
+[node name="Pillar" parent="." instance=ExtResource("2_box")]
+position = Vector2(0, -32)
+
+[node name="Floor" parent="." instance=ExtResource("3_floor")]
+position = Vector2(0, -80)
+can_sleep = false

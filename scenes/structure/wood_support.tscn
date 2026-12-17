@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_box.tscn" id="wood_box"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="glass_box"]
+
+[node name="WoodSupport" type="Node2D"]
+
+[node name="Base" parent="." instance=ExtResource("wood_box")]
+position = Vector2(0, -32)
+
+[node name="Top" parent="." instance=ExtResource("glass_box")]
+position = Vector2(0, -96)

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/structure/deck.tscn" id="1_deck"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_plank.tscn" id="glass_plank"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="wood_plank"]
+
+[node name="RoofDeck" instance=ExtResource("1_deck")]
+
+[node name="LeftPost" parent="." instance=ExtResource("glass_plank")]
+position = Vector2(-46, -64)
+rotation = 1.5707964
+
+[node name="RightPost" parent="." instance=ExtResource("glass_plank")]
+position = Vector2(46, -64)
+rotation = 1.5707964
+
+[node name="Roof" parent="." instance=ExtResource("wood_plank")]
+position = Vector2(0, -144)
+can_sleep = false

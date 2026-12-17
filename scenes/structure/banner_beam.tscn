@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="1_roof"]
+[ext_resource type="Texture2D" path="res://art/game/fortress_pennant.png" id="2_pennant"]
+
+[node name="BannerBeam" instance=ExtResource("1_roof")]
+can_sleep = false
+
+[node name="MousePennant" type="Sprite2D" parent="."]
+position = Vector2(-34, -39)
+scale = Vector2(2, 2)
+texture = ExtResource("2_pennant")

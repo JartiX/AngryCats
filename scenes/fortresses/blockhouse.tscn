@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/stone_box.tscn" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="g"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_box.tscn" id="w"]
+[ext_resource type="PackedScene" path="res://scenes/structure/banner_beam.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/mouse.tscn" id="mouse"]
+
+[node name="Blockhouse" type="Node2D"]
+
+[node name="StoneCrate" parent="." instance=ExtResource("s")]
+position = Vector2(-96, -32)
+
+[node name="GlassCrate" parent="." instance=ExtResource("g")]
+position = Vector2(-32, -32)
+
+[node name="WoodCrate" parent="." instance=ExtResource("w")]
+position = Vector2(32, -32)
+
+[node name="StoneCrate2" parent="." instance=ExtResource("s")]
+position = Vector2(96, -32)
+
+[node name="Pennant" parent="." instance=ExtResource("flag")]
+position = Vector2(0, -80)
+
+[node name="GlassCrate2" parent="." instance=ExtResource("g")]
+position = Vector2(-96, -96)
+
+[node name="WoodCrate2" parent="." instance=ExtResource("w")]
+position = Vector2(96, -96)
+
+[node name="Mouse" parent="." instance=ExtResource("mouse")]
+position = Vector2(4, -122)

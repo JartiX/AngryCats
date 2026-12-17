@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/settings_menu.gd" id="1_settings"]
+[ext_resource type="Theme" path="res://art/ui/game_theme.tres" id="3_theme"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_settings")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.1, 0.08, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(296, 0)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Card/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "НАСТРОЙКИ"
+horizontal_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="Center/Card/Rows"]
+layout_mode = 2
+text = "МУЗЫКА"
+
+[node name="MusicSlider" type="HSlider" parent="Center/Card/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 19)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Back")
+focus_neighbor_bottom = NodePath("../SfxSlider")
+value = 100.0
+
+[node name="SfxLabel" type="Label" parent="Center/Card/Rows"]
+layout_mode = 2
+text = "ЗВУКИ"
+
+[node name="SfxSlider" type="HSlider" parent="Center/Card/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 19)
+layout_mode = 2
+focus_neighbor_top = NodePath("../MusicSlider")
+focus_neighbor_bottom = NodePath("../Back")
+value = 100.0
+
+[node name="Back" type="Button" parent="Center/Card/Rows"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+focus_neighbor_top = NodePath("../SfxSlider")
+focus_neighbor_bottom = NodePath("../MusicSlider")
+text = "НАЗАД"
+
+[connection signal="value_changed" from="Center/Card/Rows/MusicSlider" to="." method="_on_music_changed"]
+[connection signal="value_changed" from="Center/Card/Rows/SfxSlider" to="." method="_on_sfx_changed"]
+[connection signal="pressed" from="Center/Card/Rows/Back" to="." method="_on_back_pressed"]

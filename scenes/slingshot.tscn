@@ -6,10 +6,13 @@
 [ext_resource type="PackedScene" path="res://scenes/audio/one_shot.tscn" id="4_audio"]
 [ext_resource type="AudioStream" path="res://audio/sfx/band_draw.wav" id="5_tl16a"]
 [ext_resource type="AudioStream" path="res://audio/sfx/cat_release.wav" id="6_release"]
+[ext_resource type="Texture2D" path="res://art/game/dot.png" id="7_dot"]
 
 [node name="Slingshot" type="Node2D" unique_id=66253942]
 script = ExtResource("1_sling")
 cat_scenes = Array[PackedScene]([ExtResource("3_cat")])
+maximum_pull = 120.0
+launch_power = 10.5
 
 [node name="BandBack" type="Line2D" parent="." unique_id=1532551671]
 points = PackedVector2Array(20, -114, 0, -110)
@@ -34,7 +37,7 @@ position = Vector2(0, -110)
 stream = ExtResource("5_tl16a")
 volume_db = -9.0
 autoplay = false
-bus = &"Master"
+bus = &"SFX"
 
 [node name="ReleaseSound" type="AudioStreamPlayer" parent="Pouch"]
 stream = ExtResource("6_release")
@@ -44,6 +47,43 @@ bus = &"SFX"
 [node name="Aim" type="Node2D" parent="." unique_id=1100673160]
 visible = false
 
+[node name="Dot1" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot2" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot3" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot4" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot5" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot6" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot7" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot8" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot9" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot10" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot11" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+[node name="Dot12" type="Sprite2D" parent="Aim"]
+texture = ExtResource("7_dot")
+
+
 [node name="QueueSpots" type="Node2D" parent="." unique_id=34692450]
 
 [node name="First" type="Marker2D" parent="QueueSpots" unique_id=2141801714]
@@ -51,3 +91,11 @@ position = Vector2(-74, -29)
 
 [node name="Second" type="Marker2D" parent="QueueSpots" unique_id=2053258008]
 position = Vector2(-142, -29)
+
+[node name="Third" type="Marker2D" parent="QueueSpots"]
+position = Vector2(-210, -29)
+
+[node name="Fourth" type="Marker2D" parent="QueueSpots"]
+position = Vector2(-278, -29)
+
+[node name="StagedCats" type="Node2D" parent="."]

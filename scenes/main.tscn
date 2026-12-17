@@ -1,0 +1,347 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/level.tscn" id="2_level"]
+[ext_resource type="PackedScene" path="res://scenes/ui/title_art.tscn" id="3_art"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings.tscn" id="4_settings"]
+[ext_resource type="AudioStream" path="res://audio/music/village_breeze.wav" id="5_music"]
+[ext_resource type="Texture2D" path="res://art/game/mouse.png" id="6_mouse"]
+[ext_resource type="Theme" path="res://art/ui/game_theme.tres" id="7_theme"]
+
+[ext_resource type="Texture2D" path="res://art/ui/pixel_theme.png" id="8_pixels"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mouse"]
+atlas = ExtResource("6_mouse")
+region = Rect2(5, 5, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pause"]
+atlas = ExtResource("8_pixels")
+region = Rect2(0, 24, 12, 12)
+
+[node name="Main" type="Node"]
+process_mode = 3
+script = ExtResource("1_main")
+level_scene = ExtResource("2_level")
+
+[node name="Game" type="Node" parent="."]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_music")
+volume_db = -6.0
+autoplay = true
+bus = &"Music"
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Screen" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("7_theme")
+
+[node name="TitleArt" parent="UI/Screen" instance=ExtResource("3_art")]
+unique_name_in_owner = true
+
+[node name="MainMenu" type="Control" parent="UI/Screen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="UI/Screen/MainMenu"]
+custom_minimum_size = Vector2(244, 0)
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 33.0
+offset_top = -116.0
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="UI/Screen/MainMenu/Card"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Title" type="Label" parent="UI/Screen/MainMenu/Card/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "ANGRY CATS"
+
+[node name="PlayButton" type="Button" parent="UI/Screen/MainMenu/Card/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "ИГРАТЬ"
+
+[node name="SettingsButton" type="Button" parent="UI/Screen/MainMenu/Card/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "НАСТРОЙКИ"
+
+[node name="MainRecord" type="Label" parent="UI/Screen/MainMenu/Card/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.79, 0.84, 0.71, 1)
+text = "РЕКОРД 0"
+
+[node name="HUD" type="Control" parent="UI/Screen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LevelText" type="Label" parent="UI/Screen/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 14.0
+offset_top = 10.0
+theme_override_colors/font_outline_color = Color(0.13, 0.1, 0.18, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "УРОВЕНЬ 1"
+
+[node name="Stats" type="CenterContainer" parent="UI/Screen/HUD"]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 8.0
+mouse_filter = 2
+
+[node name="Plaque" type="PanelContainer" parent="UI/Screen/HUD/Stats"]
+layout_mode = 2
+custom_minimum_size = Vector2(114, 0)
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="Rows" type="VBoxContainer" parent="UI/Screen/HUD/Stats/Plaque"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="ScoreText" type="Label" parent="UI/Screen/HUD/Stats/Plaque/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "СЧЁТ 0"
+horizontal_alignment = 1
+
+[node name="Targets" type="HBoxContainer" parent="UI/Screen/HUD/Stats/Plaque/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="MouseIcon" type="TextureRect" parent="UI/Screen/HUD/Stats/Plaque/Rows/Targets"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_mouse")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MiceText" type="Label" parent="UI/Screen/HUD/Stats/Plaque/Rows/Targets"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "1/1"
+
+[node name="PauseButton" type="Button" parent="UI/Screen/HUD"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -49.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 38.0
+tooltip_text = "ПАУЗА (ESC)"
+focus_mode = 0
+icon = SubResource("AtlasTexture_pause")
+icon_alignment = 1
+
+[node name="ClearBanner" type="CenterContainer" parent="UI/Screen/HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 75.0
+offset_bottom = 112.0
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="UI/Screen/HUD/ClearBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ClearPanel"
+
+[node name="ClearText" type="Label" parent="UI/Screen/HUD/ClearBanner/Card"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.23, 0.17, 0.12, 1)
+text = "УРОВЕНЬ ПРОЙДЕН  +100"
+
+[node name="PauseMenu" type="Control" parent="UI/Screen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="UI/Screen/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.1, 0.08, 0.6)
+
+[node name="Center" type="CenterContainer" parent="UI/Screen/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="UI/Screen/PauseMenu/Center"]
+custom_minimum_size = Vector2(254, 0)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="UI/Screen/PauseMenu/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="UI/Screen/PauseMenu/Center/Card/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ПАУЗА"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/Screen/PauseMenu/Center/Card/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "ПРОДОЛЖИТЬ"
+
+[node name="PauseSettingsButton" type="Button" parent="UI/Screen/PauseMenu/Center/Card/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "НАСТРОЙКИ"
+
+[node name="MainMenuButton" type="Button" parent="UI/Screen/PauseMenu/Center/Card/Rows"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "В ГЛАВНОЕ МЕНЮ"
+
+[node name="ResultMenu" type="Control" parent="UI/Screen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="UI/Screen/ResultMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.1, 0.08, 0.6)
+
+[node name="Center" type="CenterContainer" parent="UI/Screen/ResultMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="UI/Screen/ResultMenu/Center"]
+custom_minimum_size = Vector2(254, 0)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="UI/Screen/ResultMenu/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="UI/Screen/ResultMenu/Center/Card/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "КОТЫ ЗАКОНЧИЛИСЬ"
+horizontal_alignment = 1
+
+[node name="ResultLevel" type="Label" parent="UI/Screen/ResultMenu/Center/Card/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.79, 0.84, 0.71, 1)
+text = "УРОВЕНЬ 1"
+horizontal_alignment = 1
+
+[node name="ResultScore" type="Label" parent="UI/Screen/ResultMenu/Center/Card/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "СЧЁТ 0"
+horizontal_alignment = 1
+
+[node name="ResultRecord" type="Label" parent="UI/Screen/ResultMenu/Center/Card/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.79, 0.84, 0.71, 1)
+text = "РЕКОРД 0"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="UI/Screen/ResultMenu/Center/Card/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "ИГРАТЬ СНОВА"
+
+[node name="MainMenuButton" type="Button" parent="UI/Screen/ResultMenu/Center/Card/Rows"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "В ГЛАВНОЕ МЕНЮ"
+
+[node name="SettingsMenu" parent="UI/Screen" instance=ExtResource("4_settings")]
+unique_name_in_owner = true
+visible = false
+
+[connection signal="pressed" from="UI/Screen/MainMenu/Card/Rows/PlayButton" to="." method="_start_game"]
+[connection signal="pressed" from="UI/Screen/MainMenu/Card/Rows/SettingsButton" to="." method="_open_settings"]
+[connection signal="pressed" from="UI/Screen/HUD/PauseButton" to="." method="_toggle_pause"]
+[connection signal="pressed" from="UI/Screen/PauseMenu/Center/Card/Rows/ResumeButton" to="." method="_toggle_pause"]
+[connection signal="pressed" from="UI/Screen/PauseMenu/Center/Card/Rows/PauseSettingsButton" to="." method="_open_settings"]
+[connection signal="pressed" from="UI/Screen/PauseMenu/Center/Card/Rows/MainMenuButton" to="." method="_show_main_menu"]
+[connection signal="pressed" from="UI/Screen/ResultMenu/Center/Card/Rows/RetryButton" to="." method="_start_game"]
+[connection signal="pressed" from="UI/Screen/ResultMenu/Center/Card/Rows/MainMenuButton" to="." method="_show_main_menu"]
+[connection signal="back_requested" from="UI/Screen/SettingsMenu" to="." method="_close_settings"]

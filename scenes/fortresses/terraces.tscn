@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_box.tscn" id="w"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="g"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/stone_box.tscn" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="wp"]
+[ext_resource type="PackedScene" path="res://scenes/structure/banner_beam.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/mouse.tscn" id="mouse"]
+
+[node name="Terraces" type="Node2D"]
+
+[node name="WoodCrate" parent="." instance=ExtResource("w")]
+position = Vector2(-160, -32)
+
+[node name="GlassCrate" parent="." instance=ExtResource("g")]
+position = Vector2(-96, -32)
+
+[node name="StoneCrate" parent="." instance=ExtResource("s")]
+position = Vector2(-32, -32)
+
+[node name="WoodCrate2" parent="." instance=ExtResource("w")]
+position = Vector2(32, -32)
+
+[node name="StoneCrate2" parent="." instance=ExtResource("s")]
+position = Vector2(96, -32)
+
+[node name="GlassCrate2" parent="." instance=ExtResource("g")]
+position = Vector2(160, -32)
+
+[node name="GlassCrate3" parent="." instance=ExtResource("g")]
+position = Vector2(-32, -96)
+
+[node name="WoodCrate3" parent="." instance=ExtResource("w")]
+position = Vector2(32, -96)
+
+[node name="WoodCrate4" parent="." instance=ExtResource("w")]
+position = Vector2(96, -96)
+
+[node name="GlassCrate4" parent="." instance=ExtResource("g")]
+position = Vector2(160, -96)
+
+[node name="GlassCrate5" parent="." instance=ExtResource("g")]
+position = Vector2(96, -160)
+
+[node name="WoodCrate5" parent="." instance=ExtResource("w")]
+position = Vector2(160, -160)
+
+[node name="WoodBeam" parent="." instance=ExtResource("wp")]
+position = Vector2(-128, -80)
+can_sleep = false
+
+[node name="WoodBeam2" parent="." instance=ExtResource("wp")]
+position = Vector2(0, -144)
+can_sleep = false
+
+[node name="Pennant" parent="." instance=ExtResource("flag")]
+position = Vector2(128, -208)
+
+[node name="GlassCrate6" parent="." instance=ExtResource("g")]
+position = Vector2(32, -192)
+
+[node name="Mouse" parent="." instance=ExtResource("mouse")]
+position = Vector2(-128, -122)
+
+[node name="Mouse2" parent="." instance=ExtResource("mouse")]
+position = Vector2(-32, -186)
+
+[node name="Mouse3" parent="." instance=ExtResource("mouse")]
+position = Vector2(128, -250)

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="wood_plank"]
+[ext_resource type="PackedScene" path="res://scenes/mouse.tscn" id="mouse"]
+
+[node name="Deck" type="Node2D"]
+
+[node name="Beam" parent="." instance=ExtResource("wood_plank")]
+position = Vector2(0, 16)
+can_sleep = false
+
+[node name="Mouse" parent="." instance=ExtResource("mouse")]
+position = Vector2(0, -26)

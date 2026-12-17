@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/structure/stone_support.tscn" id="stone_support"]
+[ext_resource type="PackedScene" path="res://scenes/structure/glass_support.tscn" id="glass_support"]
+[ext_resource type="PackedScene" path="res://scenes/structure/wood_support.tscn" id="wood_support"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="wp"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_box.tscn" id="w"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="g"]
+[ext_resource type="PackedScene" path="res://scenes/structure/banner_beam.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/mouse.tscn" id="mouse"]
+
+[node name="TwinKeeps" type="Node2D"]
+
+[node name="WoodPier" parent="." instance=ExtResource("wood_support")]
+position = Vector2(-128, 0)
+
+[node name="GlassPier" parent="." instance=ExtResource("glass_support")]
+position = Vector2(0, 0)
+
+[node name="StonePier" parent="." instance=ExtResource("stone_support")]
+position = Vector2(128, 0)
+
+[node name="WoodBeam" parent="." instance=ExtResource("wp")]
+position = Vector2(-64, -144)
+can_sleep = false
+
+[node name="WoodBeam2" parent="." instance=ExtResource("wp")]
+position = Vector2(64, -144)
+can_sleep = false
+
+[node name="WoodCrate" parent="." instance=ExtResource("w")]
+position = Vector2(-96, -192)
+
+[node name="GlassCrate" parent="." instance=ExtResource("g")]
+position = Vector2(96, -192)
+hit_points = 23.0
+
+[node name="Pennant" parent="." instance=ExtResource("flag")]
+position = Vector2(-96, -240)
+
+[node name="WoodBeam3" parent="." instance=ExtResource("wp")]
+position = Vector2(96, -240)
+can_sleep = false
+
+[node name="Mouse" parent="." instance=ExtResource("mouse")]
+position = Vector2(-96, -282)
+
+[node name="Mouse2" parent="." instance=ExtResource("mouse")]
+position = Vector2(96, -282)
+
+[node name="Mouse3" parent="." instance=ExtResource("mouse")]
+position = Vector2(-64, -90)
+
+[node name="LowerStep" parent="." instance=ExtResource("g")]
+position = Vector2(-64, -32)

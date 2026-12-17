@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_box.tscn" id="w"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_plank.tscn" id="gp"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/wood_plank.tscn" id="wp"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/stone_box.tscn" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/structure/banner_beam.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="g"]
+[ext_resource type="PackedScene" path="res://scenes/mouse.tscn" id="mouse"]
+
+[node name="FieldGate" type="Node2D"]
+
+[node name="WoodCrate" parent="." instance=ExtResource("w")]
+position = Vector2(-101, -32)
+
+[node name="GlassBeam" parent="." instance=ExtResource("gp")]
+position = Vector2(-53, -64)
+rotation = 1.5707964
+hit_points = 12.0
+
+[node name="WoodBeam" parent="." instance=ExtResource("wp")]
+position = Vector2(53, -64)
+rotation = 1.5707964
+
+[node name="StoneCrate" parent="." instance=ExtResource("s")]
+position = Vector2(101, -32)
+
+[node name="Pennant" parent="." instance=ExtResource("flag")]
+position = Vector2(0, -144)
+
+[node name="GlassStep" parent="." instance=ExtResource("g")]
+position = Vector2(0, -32)
+
+[node name="Mouse" parent="." instance=ExtResource("mouse")]
+position = Vector2(0, -90)

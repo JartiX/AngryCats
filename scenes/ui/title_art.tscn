@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/bg/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://art/bg/sun.png" id="sun"]
+[ext_resource type="Texture2D" path="res://art/bg/mountains.png" id="mountains"]
+[ext_resource type="Texture2D" path="res://art/bg/forest.png" id="forest"]
+[ext_resource type="Texture2D" path="res://art/bg/village.png" id="village"]
+[ext_resource type="Texture2D" path="res://art/bg/village_house.png" id="house"]
+[ext_resource type="Texture2D" path="res://art/bg/cloud_large.png" id="cloud"]
+[ext_resource type="Texture2D" path="res://art/bg/cloud_small.png" id="small_cloud"]
+[ext_resource type="Texture2D" path="res://art/bg/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://art/game/cat_orange.png" id="ryzhik"]
+[ext_resource type="Texture2D" path="res://art/game/cat_black.png" id="coal"]
+[ext_resource type="Texture2D" path="res://art/game/cat_mist.png" id="mist"]
+[ext_resource type="Texture2D" path="res://art/game/mouse.png" id="mouse"]
+[ext_resource type="Texture2D" path="res://art/game/slingshot.png" id="slingshot"]
+
+[sub_resource type="AtlasTexture" id="ryzhik_portrait"]
+atlas = ExtResource("ryzhik")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="coal_portrait"]
+atlas = ExtResource("coal")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="mist_portrait"]
+atlas = ExtResource("mist")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="mouse_portrait"]
+atlas = ExtResource("mouse")
+region = Rect2(0, 0, 48, 48)
+
+[node name="TitleArt" type="Node2D"]
+
+[node name="Sky" type="TextureRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("sky")
+expand_mode = 1
+
+[node name="Sun" type="Sprite2D" parent="."]
+position = Vector2(557, 54)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("sun")
+centered = false
+
+[node name="FarCloud" type="Sprite2D" parent="."]
+position = Vector2(351, 49)
+texture = ExtResource("small_cloud")
+centered = false
+
+[node name="NearCloud" type="Sprite2D" parent="."]
+position = Vector2(98, 37)
+texture = ExtResource("cloud")
+centered = false
+
+[node name="Mountains" type="Sprite2D" parent="."]
+position = Vector2(-622, 67)
+texture = ExtResource("mountains")
+centered = false
+
+[node name="Forest" type="Sprite2D" parent="."]
+position = Vector2(-324, 117)
+texture = ExtResource("forest")
+centered = false
+
+[node name="Village" type="Sprite2D" parent="."]
+position = Vector2(-390, 118)
+texture = ExtResource("village")
+centered = false
+
+[node name="House" type="Sprite2D" parent="."]
+position = Vector2(454, 201)
+texture = ExtResource("house")
+centered = false
+
+[node name="Ground" type="Sprite2D" parent="."]
+position = Vector2(0, 314)
+texture = ExtResource("ground")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 72)
+
+[node name="Slingshot" type="Sprite2D" parent="."]
+position = Vector2(562, 250)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("slingshot")
+centered = false
+
+[node name="Mist" type="Sprite2D" parent="."]
+position = Vector2(343, 267)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("mist_portrait")
+centered = false
+
+[node name="Coal" type="Sprite2D" parent="."]
+position = Vector2(377, 259)
+scale = Vector2(1.26, 1.26)
+texture = SubResource("coal_portrait")
+centered = false
+
+[node name="Ryzhik" type="Sprite2D" parent="."]
+position = Vector2(426, 246)
+scale = Vector2(1.55, 1.55)
+texture = SubResource("ryzhik_portrait")
+centered = false
+
+[node name="Mouse" type="Sprite2D" parent="."]
+position = Vector2(506, 281)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("mouse_portrait")
+centered = false

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/structure/deck.tscn" id="1_deck"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_plank.tscn" id="glass_plank"]
+
+[node name="RaisedDeck" instance=ExtResource("1_deck")]
+
+[node name="Mouse" parent="." index="1"]
+position = Vector2(0, -58)
+
+[node name="Step" parent="." instance=ExtResource("glass_plank")]
+position = Vector2(0, -16)

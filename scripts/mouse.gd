@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+signal defeated
+
 const Effects = preload("res://scripts/effects.gd")
 const PUFF_COLOR := Color8(247, 215, 227, 213)
 const MIN_IMPACT_SPEED := 140.0
@@ -47,5 +49,6 @@ func take_damage(amount: float, _impact_position: Vector2) -> void:
 	if remaining_hit_points <= 0.0:
 		Effects.burst.call_deferred(get_parent(), Effects.MOUSE_POP, global_position, PUFF_COLOR)
 		queue_free()
+		defeated.emit()
 	elif not impact_sound.playing:
 		impact_sound.play()

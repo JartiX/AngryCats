@@ -25,7 +25,7 @@ texture = ExtResource("1_sky")
 expand_mode = 1
 
 [node name="Sun" type="Sprite2D" parent="Sky" unique_id=553366114]
-position = Vector2(578, 38)
+position = Vector2(517, 58)
 texture = ExtResource("2_sun")
 
 [node name="SmallCloud" type="Parallax2D" parent="." unique_id=575093239]

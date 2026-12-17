@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/glass_box.tscn" id="glass_box"]
+
+[node name="GlassSupport" type="Node2D"]
+
+[node name="Foot" parent="." instance=ExtResource("glass_box")]
+position = Vector2(0, -32)
+hit_points = 20.0
+
+[node name="Top" parent="." instance=ExtResource("glass_box")]
+position = Vector2(0, -96)
+hit_points = 20.0
